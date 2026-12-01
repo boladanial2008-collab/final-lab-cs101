@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice Quiz: Oracle SQL, HTML and CSS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #E6ECF2;
+      --panel: #fff;
+      --ink: #0F1B2D;
+      --mute: #5B6B80;
+      --line: #C9D3DF;
+      --blue: #2740C4;
+      --ok: #0B8F6A;
+      --okbg: #DDF5EC;
+      --no: #C4262E;
+      --nobg: #FBE3E4;
+      --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 1rem/1.55 var(--sans);
+    }
+
+    header {
+      background: var(--ink);
+      color: #fff;
+      padding: 16px 20px;
+    }
+
+    .header-inner {
+      max-width: 1000px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-info {
+      font: 500 .95rem var(--mono);
+      letter-spacing: .01em;
+      line-height: 1.5;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      display: inline-block;
+      padding: 10px 18px;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-family: Arial, sans-serif;
+      font-size: 0.9rem;
+      transition: background .15s, transform .15s;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .wa-btn {
+      background-color: #25D366;
+    }
+
+    .wa-btn:hover {
+      background-color: #1ebe5d;
+    }
+
+    .fb-btn {
+      background-color: #1877F2;
+    }
+
+    .fb-btn:hover {
+      background-color: #1464cc;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 28px auto;
+      padding: 0 16px 48px;
+    }
+
+    code {
+      font: 500 .9em var(--mono);
+      background: #E9EEF8;
+      color: #1B2F9E;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    button:disabled {
+      cursor: default;
+    }
+
+    .menu {
+      max-width: 640px;
+      margin: 48px auto;
+    }
+
+    .menu h1 {
+      font: 700 2.4rem/1.1 var(--sans);
+      letter-spacing: -.025em;
+      margin: 0 0 12px;
+    }
+
+    .menu p {
+      color: var(--mute);
+      margin: 0 0 28px;
+    }
+
+    .mode {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      text-align: left;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-left: 6px solid var(--blue);
+      padding: 18px 20px;
+      margin-bottom: 12px;
+      transition: background .15s;
+    }
+
+    .mode:hover {
+      background: #F4F7FF;
+    }
+
+    .mode b {
+      display: block;
+      font-size: 1.1rem;
+    }
+
+    .mode span {
+      color: var(--mute);
+      font-size: .92rem;
+    }
+
+    .mode em {
+      font: 500 .9rem var(--mono);
+      font-style: normal;
+      white-space: nowrap;
+    }
+
+    .wrap {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    aside {
+      position: sticky;
+      top: 16px;
+    }
+
+    .score {
+      font-size: .95rem;
+      color: var(--mute);
+      margin-bottom: 10px;
+    }
+
+    .score b {
+      font: 700 1.6rem var(--mono);
+      color: var(--ink);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+
+    .cell {
+      background: var(--panel);
+      border: 0;
+      padding: 9px 0;
+      font: 500 .85rem var(--mono);
+      color: var(--mute);
+    }
+
+    .cell:hover {
+      background: #EEF2FA;
+    }
+
+    .cell.y {
+      background: var(--okbg);
+      color: var(--ok);
+    }
+
+    .cell.n {
+      background: var(--nobg);
+      color: var(--no);
+    }
+
+    .cell.cur {
+      box-shadow: inset 0 0 0 2px var(--blue);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .link {
+      background: none;
+      border: 0;
+      color: var(--blue);
+      text-decoration: underline;
+      padding: 12px 0;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+    }
+
+    .tab {
+      background: #F1F4F8;
+      border-bottom: 1px solid var(--line);
+      padding: 10px 24px;
+      font: 500 .85rem var(--mono);
+      color: var(--mute);
+    }
+
+    .panel h2 {
+      font: 500 1.45rem/1.4 var(--sans);
+      margin: 24px 24px 20px;
+      max-width: 34em;
+    }
+
+    .opts {
+      display: grid;
+      gap: 10px;
+      padding: 0 24px;
+    }
+
+    .opt {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      text-align: left;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 12px 14px;
+      transition: border-color .15s, background .15s;
+    }
+
+    .opt:hover:not(:disabled) {
+      border-color: var(--blue);
+      background: #F4F7FF;
+    }
+
+    .opt i {
+      flex: none;
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      background: #EEF2F7;
+      font: 500 .9rem var(--mono);
+      font-style: normal;
+    }
+
+    .opt.y {
+      background: var(--okbg);
+      border-color: var(--ok);
+    }
+
+    .opt.y i {
+      background: var(--ok);
+      color: #fff;
+    }
+
+    .opt.n {
+      background: var(--nobg);
+      border-color: var(--no);
+    }
+
+    .opt.n i {
+      background: var(--no);
+      color: #fff;
+    }
+
+    .opt:disabled:not(.y):not(.n) {
+      opacity: .55;
+    }
+
+    .fb {
+      margin: 16px 24px 0;
+      padding: 10px 14px;
+      font-weight: 500;
+    }
+
+    .fb.y {
+      background: var(--okbg);
+      color: #06614A;
+    }
+
+    .fb.n {
+      background: var(--nobg);
+      color: #8F1B21;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 24px;
+    }
+
+    .go,
+    .ghost {
+      padding: 11px 22px;
+      border: 1px solid var(--ink);
+      font-weight: 500;
+    }
+
+    .go {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .go:hover:not(:disabled) {
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .ghost {
+      background: var(--panel);
+    }
+
+    .ghost:hover:not(:disabled) {
+      background: #EEF2F7;
+    }
+
+    .go:disabled,
+    .ghost:disabled {
+      opacity: .35;
+    }
+
+    .res {
+      max-width: 640px;
+      margin: 20px auto;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 32px 28px;
+      text-align: center;
+    }
+
+    .ring {
+      --p: 0;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      margin: 0 auto 18px;
+      display: grid;
+      place-items: center;
+      background: conic-gradient(var(--blue) calc(var(--p)*1%), var(--line) 0);
+    }
+
+    .ring b {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      background: var(--panel);
+      display: grid;
+      place-items: center;
+      font: 700 2rem var(--mono);
+    }
+
+    .res h2 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+
+    .res p {
+      color: var(--mute);
+    }
+
+    .res .nav {
+      justify-content: center;
+      padding: 12px 0 8px;
+    }
+
+    .res h3 {
+      text-align: left;
+      margin: 28px 0 8px;
+      font-size: 1.05rem;
+    }
+
+    .rev {
+      text-align: left;
+      border-top: 1px solid var(--line);
+      padding: 12px 0;
+    }
+
+    .rev p {
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .rev .a {
+      color: var(--ok);
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    @media(max-width:820px) {
+      .wrap {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        position: static;
+      }
+
+      .grid {
+        grid-template-columns: repeat(10, 1fr);
+      }
+
+      .panel h2 {
+        font-size: 1.25rem;
+      }
+
+      .menu h1 {
+        font-size: 1.9rem;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand-info">
+        CS101 Quiz IT<br>
+        By Daniallo 🇧🇷<br>
+        follow my perfume Brand<br>
+        Order your order now  
+      </div>
+      <div class="social-links">
+        <a href="https://wa.me/201551904433" target="_blank" rel="noopener noreferrer" class="social-btn wa-btn">
+          WhatsApp
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61592992385073" target="_blank" rel="noopener noreferrer"
+          class="social-btn fb-btn">
+          Facebook
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <script>
+    /* Each question: [text, correct answer, wrong, wrong, wrong]. Use `backticks` for code. */
+    const A = [
+      ["Which clause restricts the rows a query returns?", "`WHERE`", "`ORDER BY`", "`GROUP BY`", "`DISTINCT`"],
+      ["Where does the `WHERE` clause go in a `SELECT` statement?", "Right after the `FROM` clause", "Before the `SELECT` list", "After the `ORDER BY` clause", "Between `SELECT` and `FROM`"],
+      ["How are character strings and date values written in a `WHERE` condition?", "Enclosed in single quotation marks", "Enclosed in double quotation marks", "Enclosed in square brackets", "Written with no quotation marks"],
+      ["What is the default date display format?", "`DD-MON-RR`", "`MM/DD/YYYY`", "`YYYY-MM-DD`", "`MON-DD-RR`"],
+      ["`salary BETWEEN 2500 AND 3500` returns salaries that are…", "From 2500 to 3500, including both limits", "Strictly between 2500 and 3500", "2500 or lower, or 3500 or higher", "Only equal to 2500 or 3500"],
+      ["Which operator tests a value against a list of values?", "`IN`", "`LIKE`", "`IS NULL`", "`BETWEEN`"],
+      ["In a `LIKE` pattern, what does the `_` wildcard match?", "Exactly one character", "Zero or many characters", "Only a digit", "A literal underscore"],
+      ["Which last name matches `LIKE '_o%'`?", "Kochhar", "King", "Ernst", "Hartstein"],
+      ["Which keyword lets you search for an actual `%` or `_` symbol in `LIKE`?", "`ESCAPE`", "`EXACT`", "`LITERAL`", "`NOT`"],
+      ["How do you correctly test for a null value?", "`manager_id IS NULL`", "`manager_id = NULL`", "`manager_id == NULL`", "`manager_id LIKE NULL`"],
+      ["When does `AND` return TRUE?", "When both conditions are true", "When either condition is true", "When the condition is false", "When both conditions are null"],
+      ["Which logical operator has the lowest precedence?", "`OR`", "`AND`", "`NOT`", "They are all equal"],
+      ["What does `WHERE job_id = 'SA_REP' OR job_id = 'AD_PRES' AND salary > 15000` return?", "All SA_REP, plus AD_PRES earning above 15000", "Only SA_REP or AD_PRES earning above 15000", "All AD_PRES, plus SA_REP earning above 15000", "Only employees earning above 15000"],
+      ["How do you override the default operator precedence?", "Use parentheses", "Use the `ESCAPE` keyword", "Use `DEFINE`", "Reorder the `SELECT` list"],
+      ["What is the default sort order of `ORDER BY`?", "Ascending (`ASC`)", "Descending (`DESC`)", "Random", "Order of insertion"],
+      ["What does `ORDER BY 3` do?", "Sorts by the third column in the `SELECT` list", "Returns only 3 rows", "Sorts by the third table", "Raises an error because numbers are not allowed"],
+      ["What does `ORDER BY department_id, salary DESC` do?", "Sorts by department ascending, then by salary descending within each department", "Sorts by salary descending, then by department", "Sorts both columns in descending order", "Sorts both columns in ascending order"],
+      ["What does `&employee_num` do in a query?", "Prompts for a value each time it runs", "Defines a permanent table column", "Comments out the line", "Locks the row"],
+      ["How does `&&column_name` differ from `&column_name`?", "It reuses the value without prompting again", "It prompts twice", "It only accepts numbers", "It converts the value to uppercase"],
+      ["How should a character substitution variable be written?", "`'&job_title'` with single quotation marks", "`&job_title` with no quotes", "`[&job_title]`", "`(&job_title)`"],
+      ["Which command creates a variable and assigns it a value?", "`DEFINE`", "`VERIFY`", "`UNDEFINE`", "`ASSIGN`"],
+      ["What does `SET VERIFY ON` show?", "The statement before and after the variable is replaced", "The execution time", "The execution plan", "Only the final row count"]
+    ];
+    const B = [
+      ["What do group functions do?", "Operate on sets of rows to give one result per group", "Return one result for every row", "Change the data in a table", "Sort the rows of a table"],
+      ["Which one is NOT a group function?", "`UPPER`", "`AVG`", "`STDDEV`", "`VARIANCE`"],
+      ["Which pair can be used on numeric, character, and date columns?", "`MIN` and `MAX`", "`AVG` and `SUM`", "`AVG` and `STDDEV`", "`SUM` and `VARIANCE`"],
+      ["What does `COUNT(*)` return?", "The number of rows", "The number of non-null values in one column", "The number of distinct values", "The sum of all numeric columns"],
+      ["What does `COUNT(commission_pct)` count?", "Rows where `commission_pct` is not null", "All rows in the table", "Rows where `commission_pct` is null", "Distinct commission values only"],
+      ["What does `COUNT(DISTINCT department_id)` return?", "The number of distinct non-null department values", "The number of employees", "The number of rows with null departments", "The highest department ID"],
+      ["How do group functions treat null values?", "They ignore them", "They treat them as zero", "They raise an error", "They return null for the whole result"],
+      ["Which expression forces a group function to include nulls?", "`AVG(NVL(commission_pct, 0))`", "`AVG(DISTINCT commission_pct)`", "`AVG(commission_pct, 0)`", "`NVL(AVG(commission_pct))`"],
+      ["What does `GROUP BY` do?", "Divides rows into smaller groups", "Sorts the rows", "Filters individual rows", "Joins two tables"],
+      ["Which `SELECT` list items must appear in the `GROUP BY` clause?", "Every column or expression that is not in a group function", "Only numeric columns", "Only the first column", "None of them"],
+      ["Why does `SELECT department_id, COUNT(last_name) FROM employees;` fail with ORA-00937?", "It has no `GROUP BY` clause", "`COUNT` cannot use a text column", "`department_id` is a reserved word", "It is missing `WHERE`"],
+      ["What causes ORA-00979 in a query that selects `department_id`, `job_id`, `COUNT(last_name)` and uses `GROUP BY department_id`?", "`job_id` is in the `SELECT` list but not in `GROUP BY`", "`COUNT` is used twice", "`ORDER BY` is missing", "`department_id` is not numeric"],
+      ["Which clause restricts groups?", "`HAVING`", "`WHERE`", "`ORDER BY`", "`DISTINCT`"],
+      ["Why does `WHERE AVG(salary) > 8000` raise ORA-00934?", "Group functions are not allowed in `WHERE`", "`salary` is not numeric", "`GROUP BY` must come first", "8000 needs quotes"],
+      ["In what order does Oracle process a query that uses `HAVING`?", "Rows are grouped, the group function is applied, then matching groups are displayed", "The group function is applied, then rows are grouped, then sorted", "Groups are displayed, then filtered, then grouped", "Rows are sorted, then grouped, then filtered by `WHERE`"],
+      ["What does `SELECT MAX(AVG(salary)) FROM employees GROUP BY department_id` return?", "The highest of the department average salaries", "The highest salary in the table", "The average of all maximum salaries", "One row per department"]
+    ];
+    const H = [
+      ["What does HTML stand for?", "HyperText Markup Language", "Hyperlinks and Text Markup Language", "High Tech Modern Language", "HyperText Making Language"],
+      ["Which declaration tells the browser the page is HTML5?", "`<!DOCTYPE html>`", "`<html5>`", "`<!HTML version=5>`", "`<doctype html5>`"],
+      ["Which element holds the content visible in the page?", "`<body>`", "`<head>`", "`<title>`", "`<meta>`"],
+      ["Which element sets the text shown in the browser tab?", "`<title>`", "`<h1>`", "`<header>`", "`<tab>`"],
+      ["Which element is the most important heading?", "`<h1>`", "`<h6>`", "`<head>`", "`<heading>`"],
+      ["Which attribute gives the destination of a link?", "`href`", "`src`", "`link`", "`url`"],
+      ["Which attribute gives the file of an image?", "`src`", "`href`", "`alt`", "`title`"],
+      ["What is the `alt` attribute on an `<img>` for?", "Alternative text for screen readers or when the image fails to load", "Setting the image width", "Adding a border", "Turning the image into a link"],
+      ["Which element creates a bulleted list?", "`<ul>`", "`<ol>`", "`<dl>`", "`<list>`"],
+      ["Which element inserts a line break?", "`<br>`", "`<lb>`", "`<break>`", "`<nl>`"],
+      ["Which element is a table row?", "`<tr>`", "`<td>`", "`<th>`", "`<row>`"],
+      ["Which element is a table header cell?", "`<th>`", "`<td>`", "`<tr>`", "`<hd>`"],
+      ["Which attribute makes a table cell span several columns?", "`colspan`", "`rowspan`", "`merge`", "`span-col`"],
+      ["Which `<input>` type creates a checkbox?", "`type='checkbox'`", "`type='check'`", "`type='tick'`", "`type='box'`"],
+      ["What does `<label for='email'>` do?", "Links the label to the input whose id is `email`", "Creates an email link", "Makes the input required", "Sets the input name"],
+      ["Which attribute stops a form from submitting while a field is empty?", "`required`", "`mandatory`", "`validate`", "`needed`"],
+      ["Which is a semantic element for navigation links?", "`<nav>`", "`<links>`", "`<menu-bar>`", "`<div>`"],
+      ["Which of these is a semantic HTML5 element?", "`<article>`", "`<div>`", "`<span>`", "`<center>`"],
+      ["What is the difference between block and inline elements?", "Block elements start on a new line and fill the available width; inline elements stay within the line", "Inline elements start on a new line; block elements stay within the line", "Block elements cannot contain text", "There is no difference"],
+      ["Which element is block-level by default?", "`<div>`", "`<span>`", "`<a>`", "`<strong>`"],
+      ["Which attribute should be unique in a page?", "`id`", "`class`", "`name`", "`type`"],
+      ["Which `<meta>` tag lets a page scale properly on phones?", "`<meta name='viewport' content='width=device-width, initial-scale=1'>`", "`<meta name='responsive' content='true'>`", "`<meta charset='UTF-8'>`", "`<meta name='mobile' content='on'>`"],
+      ["Which tag links an external CSS file?", "`<link rel='stylesheet' href='style.css'>`", "`<style src='style.css'>`", "`<css href='style.css'>`", "`<script href='style.css'>`"],
+      ["Which attribute opens a link in a new tab?", "`target='_blank'`", "`new='tab'`", "`open='new'`", "`window='blank'`"]
+    ];
+    const C = [
+      ["What does CSS stand for?", "Cascading Style Sheets", "Creative Style System", "Computer Style Sheets", "Colorful Style Syntax"],
+      ["Which is the correct CSS rule syntax?", "`p { color: red; }`", "`p: color = red;`", "`{ p; color: red }`", "`p ( color: red )`"],
+      ["Which selector targets elements with the class `box`?", "`.box`", "`#box`", "`box`", "`*box`"],
+      ["Which selector targets the element with id `main`?", "`#main`", "`.main`", "`main#`", "`&main`"],
+      ["Which selector matches every `<p>` anywhere inside a `<div>`?", "`div p`", "`div > p`", "`div + p`", "`div, p`"],
+      ["What does `div > p` select?", "`<p>` elements that are direct children of a `<div>`", "Every `<p>` inside a `<div>` at any depth", "The `<p>` right after a `<div>`", "Both `<div>` and `<p>` elements"],
+      ["Which has the highest specificity?", "An inline `style` attribute", "An id selector", "A class selector", "An element selector"],
+      ["Which property changes the text color?", "`color`", "`text-color`", "`font-color`", "`foreground`"],
+      ["Which property sets the background color?", "`background-color`", "`bgcolor`", "`color-bg`", "`background-fill`"],
+      ["Which property changes the font size?", "`font-size`", "`text-size`", "`font-style`", "`size`"],
+      ["Which property makes text bold?", "`font-weight`", "`font-style`", "`text-weight`", "`bold`"],
+      ["Which declaration centers text horizontally?", "`text-align: center`", "`align-text: center`", "`font-align: middle`", "`text-center: true`"],
+      ["What is the box model order from the inside out?", "Content, padding, border, margin", "Content, margin, border, padding", "Padding, content, border, margin", "Margin, border, padding, content"],
+      ["What is the difference between padding and margin?", "Padding is space inside the border; margin is space outside it", "Padding is space outside the border; margin is space inside it", "Both add space inside the content", "Both add space outside the border"],
+      ["What does `box-sizing: border-box` do?", "Includes padding and border in the element's width and height", "Removes the border", "Adds the margin to the width", "Makes the corners round"],
+      ["Which property rounds the corners of a box?", "`border-radius`", "`corner-radius`", "`border-round`", "`round`"],
+      ["What does `margin: 10px 20px;` mean?", "10px top and bottom, 20px left and right", "10px left and right, 20px top and bottom", "10px top, 20px on the other sides", "10px on all four sides"],
+      ["Which declaration hides an element and removes its space in the layout?", "`display: none`", "`visibility: hidden`", "`opacity: 0`", "`position: absolute`"],
+      ["`position: absolute` places an element relative to…", "Its nearest positioned ancestor", "Its normal position", "The previous sibling", "The bottom of the page"],
+      ["`position: fixed` places an element relative to…", "The viewport, so it stays in place when scrolling", "Its parent element", "Its normal position", "The first sibling"],
+      ["Which declaration turns an element into a flex container?", "`display: flex`", "`flex: on`", "`layout: flex`", "`display: flexible`"],
+      ["Which property distributes flex items along the main axis?", "`justify-content`", "`align-items`", "`flex-wrap`", "`order`"],
+      ["What does `flex-direction: column` do?", "Stacks the items vertically", "Wraps the items onto new lines", "Centers the items", "Reverses the item colors"],
+      ["Which declaration creates a grid container?", "`display: grid`", "`display: table-grid`", "`grid: on`", "`layout: grid`"],
+      ["What does `grid-template-columns: repeat(3, 1fr)` create?", "Three equal-width columns", "Three rows", "Three columns of 1px", "One column three times as wide"],
+      ["What does the `gap` property set in flex and grid layouts?", "The space between items", "The border width", "The margin outside the container", "The padding inside each item"],
+      ["Which media query targets screens narrower than 600px?", "`@media (max-width: 600px) { }`", "`@media (min-width: 600px) { }`", "`@screen < 600px { }`", "`@responsive (600px) { }`"],
+      ["Which unit is relative to the root font size?", "`rem`", "`em`", "`px`", "`vh`"],
+      ["What does `1vh` equal?", "1% of the viewport height", "1% of the viewport width", "1% of the parent's height", "1 pixel"],
+      ["Which pseudo-class styles an element when the mouse is over it?", "`:hover`", "`:mouse`", "`:over`", "`:active`"],
+      ["Which pseudo-element inserts generated content before an element?", "`::before`", "`:first`", "`::start`", "`:prepend`"],
+      ["How do you write a comment in CSS?", "`/* comment */`", "`// comment`", "`<!-- comment -->`", "`# comment`"],
+      ["Which property controls the stacking order of positioned elements?", "`z-index`", "`layer`", "`stack`", "`order-z`"],
+      ["What does `transition: all 0.3s` do?", "Animates property changes over 0.3 seconds", "Delays the page load by 0.3 seconds", "Repeats an animation 0.3 times", "Sets the width to 0.3 seconds"],
+      ["What is `@keyframes` used for?", "Defining the steps of an animation", "Defining media queries", "Importing fonts", "Declaring variables"],
+      ["How do you use a custom property named `--accent`?", "`var(--accent)`", "`$accent`", "`@accent`", "`get(--accent)`"],
+      ["What does `overflow: hidden` do?", "Clips content that spills outside the box", "Always shows scrollbars", "Hides the whole element", "Shrinks the content to fit"]
+    ];
+    const SETS = { A, B, H, C };
+    const $ = s => document.querySelector(s);
+    const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    const fmt = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+    const shuf = a => { a = a.slice(); for (let i = a.length; i > 1;) { const j = Math.random() * i-- | 0; [a[i], a[j]] = [a[j], a[i]] } return a };
+    const build = src => shuf(src).map(([q, ...o]) => { const c = o[0], x = shuf(o); return { q, opts: x, c: x.indexOf(c) } });
+    let S = null;
+    const L = 'ABCD';
+
+    function menu() {
+      S = null;
+      const M = [
+        ['A', 'Lab 1-2', 'Oracle SQL: restricting and sorting data'],
+        ['B', 'Lab 3-1', 'Oracle SQL: group functions'],
+        ['H', 'HTML', 'Elements, attributes, tables, forms, semantics'],
+        ['C', 'CSS', 'Selectors, box model, flexbox, grid, responsive design'],
+        ['ABHC', 'Everything', 'All four sets mixed together']
+      ];
+      const n = k => k.split('').reduce((t, c) => t + SETS[c].length, 0);
+      $('#app').innerHTML = `<section class="menu"><h1>Practice quiz</h1><p>Dr.Esmat Mohamed Abdel Moniem </p>${M.map(([k, t, d]) => `<button class="mode" data-m="${k}"><div><b>${t}</b><span>${d}</span></div><em>${n(k)} questions</em></button>`).join('')}</section>`;
+    }
+
+    function start(src) { S = { qs: build(src), ans: [], i: 0, end: false }; quiz() }
+
+    function quiz() {
+      const { qs, ans, i } = S, q = qs[i], a = ans[i], done = a !== undefined;
+      const ok = ans.filter((x, k) => x === qs[k].c).length, n = ans.filter(x => x !== undefined).length;
+      $('#app').innerHTML = `<div class="wrap"><aside><div class="score"><b>${ok}</b> correct of ${n} answered</div>
+  <div class="grid">${qs.map((_, k) => `<button class="cell ${k === i ? 'cur' : ''} ${ans[k] === undefined ? '' : ans[k] === qs[k].c ? 'y' : 'n'}" data-k="${k}" aria-label="Question ${k + 1}">${k + 1}</button>`).join('')}</div>
+  <button class="link" id="quit">Back to menu</button></aside>
+  <section class="panel"><div class="tab">Question ${i + 1} of ${qs.length}</div><h2>${fmt(q.q)}</h2>
+  <div class="opts">${q.opts.map((t, k) => `<button class="opt ${done ? (k === q.c ? 'y' : k === a ? 'n' : '') : ''}" data-k="${k}" ${done ? 'disabled' : ''}><i>${L[k]}</i><span>${fmt(t)}</span></button>`).join('')}</div>
+  ${done ? `<div class="fb ${a === q.c ? 'y' : 'n'}">${a === q.c ? 'Correct.' : 'Not quite. The correct answer is ' + L[q.c] + '.'}</div>` : ''}
+  <div class="nav"><button class="ghost" id="prev" ${i ? '' : 'disabled'}>Previous</button><button class="go" id="next" ${done ? '' : 'disabled'}>${i === qs.length - 1 ? 'See results' : 'Next question'}</button></div></section></div>`;
+    }
+
+    function result() {
+      S.end = true;
+      const miss = S.qs.filter((q, k) => S.ans[k] !== q.c), ok = S.qs.length - miss.length, p = Math.round(ok / S.qs.length * 100);
+      const msg = p === 100 ? 'Perfect score.' : p >= 70 ? 'Solid. Review the missed questions below.' : 'Keep going. Review the missed questions and try again.';
+      $('#app').innerHTML = `<section class="res"><div class="ring" style="--p:${p}"><b>${p}%</b></div><h2>${ok} of ${S.qs.length} correct</h2><p>${msg}</p>
+  <div class="nav">${miss.length ? '<button class="go" id="redo">Retry missed questions</button>' : ''}<button class="ghost" id="quit">Back to menu</button></div>
+  ${miss.length ? '<h3>Questions to review</h3>' + miss.map(q => `<div class="rev"><p>${fmt(q.q)}</p><p class="a">${fmt(q.opts[q.c])}</p></div>`).join('') : ''}</section>`;
+      window.scrollTo(0, 0);
+    }
+
+    function pick(k) { if (S.ans[S.i] === undefined) { S.ans[S.i] = k; quiz() } }
+    function next() { if (S.ans[S.i] === undefined) return; S.i < S.qs.length - 1 ? (S.i++, quiz()) : result() }
+    function prev() { if (S.i > 0) { S.i--; quiz() } }
+
+    $('#app').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.m) return start(b.dataset.m.split('').flatMap(c => SETS[c]));
+      if (b.id === 'quit') return menu();
+      if (b.id === 'redo') return start(S.qs.filter((q, k) => S.ans[k] !== q.c).map(q => [q.q, q.opts[q.c], ...q.opts.filter((_, k) => k !== q.c)]));
+      if (!S || S.end) return;
+      if (b.classList.contains('opt')) pick(+b.dataset.k);
+      else if (b.classList.contains('cell')) { S.i = +b.dataset.k; quiz() }
+      else if (b.id === 'next') next();
+      else if (b.id === 'prev') prev();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (!S || S.end) return;
+      const k = '1234'.indexOf(e.key); const l = 'abcd'.indexOf(e.key.toLowerCase());
+      if (k > -1 && k < S.qs[S.i].opts.length) pick(k);
+      else if (l > -1 && e.key.length === 1 && !e.ctrlKey && !e.metaKey) pick(l);
+      else if (e.key === 'Enter' || e.key === 'ArrowRight') { if (e.target.tagName !== 'BUTTON' || e.key === 'ArrowRight') next() }
+      else if (e.key === 'ArrowLeft') prev();
+    });
+
+    menu();
+  </script>
+</body>
+
+</html>
